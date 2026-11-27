@@ -1,13 +1,23 @@
+import type { PainelOrcamento } from "@/types/PainelOrcamento";
 import { ItemOrcamentario } from "@/types/ItemOrcamentario";
 
 
-// Identifica o painel atual: um financiamento em um período específico.
-export const painelOrcamento = {
-  id: "orcamento-ano-2",
-  financiamento: "Contrato de Gestão 005/2025 (CCBJ 25/27)",
-  periodo: "Ano 2",
-};
+// Orçamentos disponíveis: cada um identifica um financiamento e um período.
+export const paineisOrcamento: PainelOrcamento[] = [
+  {
+    id: "orcamento-ano-2",
+    financiamento: "Contrato de Gestão 005/2025 (CCBJ 25/27)",
+    periodo: "Ano 2",
+  },
+  {
+    id: "orcamento-ano-1",
+    financiamento: "Contrato de Gestão 005/2025 (CCBJ 25/27)",
+    periodo: "Ano 1",
+  },
+];
 
+
+// Itens de custeio. Por enquanto, o vínculo usa financiamento e período.
 export const orcamento: ItemOrcamentario[] = [
   {
     id: "orc-001",
@@ -17,9 +27,9 @@ export const orcamento: ItemOrcamentario[] = [
     atividade: "atividade 1.1",
     descricao: "BOLSA AUXILIO",
     setor: "AÇÃO CULTURAL",
-    previstoCentavos: 17960000,
-    contratadoCentavos: 940000,
-    pagoCentavos: 940000,
+    previstoReais: 17960.0,
+    contratadoReais: 119400.0,
+    pagoReais: 9400.0,
   },
   {
   id: "orc-002",
@@ -29,8 +39,9 @@ export const orcamento: ItemOrcamentario[] = [
   atividade: "atividade 3.1",
   descricao: "BOLSA AUXILIO",
   setor: "ESCOLA",
-  previstoCentavos: 75360000,
-  contratadoCentavos: 47140000,
-  pagoCentavos: 23410000,
+  previstoReais: 753600.0,
+  contratadoReais: 471400.0,
+  pagoReais: 234100.0,
 },
 ];
+

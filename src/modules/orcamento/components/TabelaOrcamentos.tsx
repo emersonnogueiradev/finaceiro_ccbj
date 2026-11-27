@@ -1,5 +1,6 @@
 import { ItemOrcamentario } from "@/types/ItemOrcamentario"
 import { formatarMoeda } from "@/lib/formatar-moeda";
+import { calcularSaldoDisponivel } from "../regras/calcular-saldo-disponivel";
 
 interface TabelaOrcamentoProps {
 
@@ -16,6 +17,8 @@ export default function TabelaOrcamento(props: TabelaOrcamentoProps){
           <tr>
             <th className="px-4 py-3">Item de custeio</th>
             <th className="px-4 py-3">Setor</th>
+            <th className="px-4 py-3">Meta</th>
+            <th className="px-4 py-3">Atividade</th>
             <th className="px-4 py-3 text-right">Previsto</th>
             <th className="px-4 py-3 text-right">Contratado</th>
             <th className="px-4 py-3 text-right">Pago</th>
@@ -33,15 +36,21 @@ export default function TabelaOrcamento(props: TabelaOrcamentoProps){
           )}
           {
           itens.map( (item) => {
+            const saldo = calcularSaldoDisponivel(
+              item.previstoReais,
+              item.contratadoReais
+            );
             return (
 
             <tr key={item.id} className="border-t border-zinc-800 text-zinc-300 transition-colors hover:bg-zinc-800/50">
             <td className="min-w-52 px-4 py-4 font-medium text-zinc-100">{item.descricao}</td>
             <td className="whitespace-nowrap px-4 py-4 text-xs text-zinc-400">{item.setor}</td> 
-            <td className="whitespace-nowrap px-4 py-4 text-right tabular-nums">{formatarMoeda(item.previstoCentavos)}</td>
-            <td className="whitespace-nowrap px-4 py-4 text-right tabular-nums">{formatarMoeda(item.contratadoCentavos)}</td>
-            <td className="whitespace-nowrap px-4 py-4 text-right tabular-nums">{formatarMoeda(item.pagoCentavos)}</td>
-            <td  className="whitespace-nowrap px-4 py-4 text-right tabular-nums">{formatarMoeda(item.previstoCentavos-item.contratadoCentavos)}</td>
+            <td className="whitespace-nowrap px-4 py-4 text-xs text-zinc-400">{item.meta}</td> 
+            <td className="whitespace-nowrap px-4 py-4 text-xs text-zinc-400">{item.atividade}</td> 
+            <td className="whitespace-nowrap px-4 py-4 text-right tabular-nums">{formatarMoeda(item.previstoReais)}</td>
+            <td className="whitespace-nowrap px-4 py-4 text-right tabular-nums">{formatarMoeda(item.contratadoReais)}</td>
+            <td className="whitespace-nowrap px-4 py-4 text-right tabular-nums">{formatarMoeda(item.pagoReais)}</td>
+            <td  className= {`whitespace-nowrap px-4 py-4 text-right tabular-nums ${saldo < 0 ? "font-semibold text-red-400" : "text-green-300"}`}>{formatarMoeda(saldo)}</td>
             </tr>
 
             )

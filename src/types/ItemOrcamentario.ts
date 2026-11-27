@@ -6,7 +6,7 @@ export type ItemOrcamentario = {
   atividade: string;
   descricao: string;
   setor: string;
-  previstoCentavos: number;
-  contratadoCentavos: number;
-  pagoCentavos: number;
+  previstoReais: number;
+  contratadoReais: number;
+  pagoReais: number;
 };
